@@ -20,3 +20,12 @@ The game is contained in a single HTML file. Google Fonts are loaded online for 
 ## License
 
 This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+
+
+## Data and privacy
+
+- Game progress and stats are stored in this browser using `localStorage`. They are not an account record and can be changed or cleared by the visitor.
+- The page loads its Press Start 2P and VT323 fonts from Google Fonts. That request shares normal connection metadata with Google.
+- When the host-provided Claude integration is available, answers submitted for AI judging may be sent to that AI service. Do not submit sensitive personal information as an answer.
+- The current game does not provide server-side accounts, payments, or a persistent profile service.
+
