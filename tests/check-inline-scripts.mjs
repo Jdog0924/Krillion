@@ -47,7 +47,7 @@ if (statSync(new URL("../assets/fonts/press-start-2p/PressStart2P-Regular.ttf", 
 if (statSync(new URL("../assets/fonts/vt323/VT323-Regular.ttf", import.meta.url)).size < 50000) {
   throw new Error("VT323 font file is unexpectedly small.");
 }
-if (/fonts\\.googleapis\\.com|fonts\\.gstatic\\.com/i.test(html)) {
+if (/fonts\.googleapis\\.com|fonts\.gstatic\\.com/i.test(html)) {
   throw new Error("Krillion must not load remote Google Fonts.");
 }
 for (const marker of ['property="og:image"', 'name="twitter:card"', 'rel="icon"', ":focus-visible", "prefers-reduced-motion"]) {
