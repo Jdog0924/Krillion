@@ -58,3 +58,18 @@ if (!/<svg[^>]+width="1200"[^>]+height="630"/.test(preview)) {
   throw new Error("Social preview must use a 1200 by 630 view.");
 }
 console.log("Validated local fonts, license files, share metadata, keyboard focus, and reduced-motion support.");
+
+for (const [path, marker] of [
+  ["../privacy.html", "Prototype notice."],
+  ["../terms.html", "Prototype terms only."],
+  ["../cookies.html", "Prototype notice."]
+]) {
+  const page = readFileSync(new URL(path, import.meta.url), "utf8");
+  if (!page.includes(marker)) throw new Error("Missing transparent legal notice: " + path);
+  if (!page.includes("maintainer's GitHub profile") && path !== "../cookies.html") {
+    throw new Error("Missing prototype contact route: " + path);
+  }
+}
+if (!html.includes('href="/privacy.html"') || !html.includes('href="/terms.html"') || !html.includes('href="/cookies.html"')) {
+  throw new Error("Game footer must link its privacy, terms, and storage notices.");
+}
