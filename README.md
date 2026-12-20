@@ -15,7 +15,9 @@ The game runs from a single HTML page. Its Press Start 2P and VT323 typefaces ar
 
 ## Project structure
 
-- `index.html`: the complete game, including its styles, question content, visuals, and game logic.\n- `assets/fonts/`: locally hosted retro typefaces and their license files.\n- `social-preview.svg` and `favicon.svg`: share preview and browser icon.
+- `index.html`: the complete game, including its styles, question content, visuals, and game logic.
+- `assets/fonts/`: locally hosted retro typefaces and their license files.
+- `social-preview.svg` and `favicon.svg`: share preview and browser icon.
 
 ## License
 
