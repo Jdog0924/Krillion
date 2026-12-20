@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">Krillion: The Daily Dive</title><desc id="desc">A deep-sea daily trivia game with a retro pixel-art style.</desc>
+<rect width="1200" height="630" fill="#050b17"/>
+<path d="M0 120H1200M0 510H1200" stroke="#1d3558" stroke-width="4"/>
+<g fill="#37e0ff"><circle cx="120" cy="185" r="8"/><circle cx="1050" cy="220" r="6"/><circle cx="920" cy="420" r="9"/><circle cx="245" cy="455" r="5"/></g>
+<g fill="#ff4f86"><circle cx="180" cy="370" r="6"/><circle cx="1000" cy="340" r="5"/></g>
+<text x="600" y="255" text-anchor="middle" fill="#37e0ff" font-family="monospace" font-size="94" font-weight="bold" letter-spacing="10">KRILLION</text>
+<text x="600" y="330" text-anchor="middle" fill="#ffd43b" font-family="monospace" font-size="31" letter-spacing="8">THE DAILY DIVE</text>
+<text x="600" y="405" text-anchor="middle" fill="#9bb" font-family="monospace" font-size="22">TRIVIA · DISCOVERY · RARITY</text>
+<text x="600" y="570" text-anchor="middle" fill="#7f9bbd" font-family="monospace" font-size="18">A DEEP-SEA TRIVIA GAME</text>
+</svg>
