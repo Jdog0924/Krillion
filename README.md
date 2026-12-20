@@ -13,6 +13,10 @@ Krillion is a standalone browser game built around quick trivia and guessing cha
 
 The game is contained in a single HTML file. Google Fonts are loaded online for the intended retro typography; fallback monospace fonts are provided.
 
+## Deploy to Vercel
+
+The repository includes a `vercel.json` configuration for a static HTML deployment. Connect this GitHub repository to Vercel, choose the **Other** framework preset, and use the repository root as the output directory. No build command or environment variables are required.
+
 ## Project structure
 
 - `index.html`: the complete game, including its styles, question content, visuals, and game logic.
