@@ -71,6 +71,7 @@ const NEWD=[
 ];D.push(...NEWD);const P=D.map(([pk,q,t])=>({pk,q,t:t.split('|').map(g=>g.split(','))}));
 const $=s=>document.querySelector(s),app=$('#app'),R=Math.random,pick=a=>a[Math.floor(R()*a.length)];
 const ls={g:(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const clearDailyResults=()=>{try{for(const k of Object.keys(localStorage))if(k.startsWith('tk:d:'))localStorage.removeItem(k)}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),tcase=s=>s.trim().replace(/\b\w/g,c=>c.toUpperCase());
 const today=()=>new Date().toISOString().slice(0,10);
 function rng(s){let a=[...s].reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619),2166136261)>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -147,7 +148,7 @@ function statsPage(){const s=S(),c=s.c||[0,0,0,0,0,0],lt=ls.g('tk:lt',0);
 app.innerHTML=bar('STATS')+`<div class="pg"><div class="rs" style="padding:0"><h3>RARITY COUNTS</h3><div class="stats">${TN.map((n,i)=>`<div style="border-color:${TC[i]}">${n.toUpperCase()}<b style="color:${TC[i]}">${c[i]||0}</b></div>`).join('')}</div><h3>YOUR STATS</h3><div class="stats"><div>DIVES<b>${s.d}</b></div><div>BEST STREAK<b>${s.b}</b></div><div>RAREST EVER<b style="color:${s.r>=0?TC[s.r]:'#6b7f9a'}">${s.r>=0?TN[s.r].toUpperCase():'-'}</b></div><div>DEEPEST<b>${s.deep}m</b></div><div>AVG SCORE<b>${s.d?(s.d?Math.round(s.tp/s.d):0):0}</b></div></div><h3>SETTINGS</h3><button class="pb" id="lt">${lt?'LIGHT':'DARK'} MODE · TAP TO SWITCH</button><h3>DELETE STATS</h3><input id="dl" aria-label="Type DELETE to confirm clearing local statistics" placeholder="type DELETE to confirm" style="width:100%;padding:12px;font-size:1.3rem;background:#07122a;border:3px solid #7a2a3a;color:#fff"><button class="pb" id="de" disabled>DELETE ALL STATS</button><p style="text-align:center;font:.5rem 'Press Start 2P';color:var(--mut);margin-top:26px">LOCAL ANSWER CHECK · NO ONLINE AI GRADER</p></div></div>`;
 $('#barLeave').onclick=home;$('#lt').onclick=()=>{ls.s('tk:lt',lt?0:1);document.body.classList.toggle('lt',!lt);statsPage()};
 $('#dl').oninput=e=>{$('#de').disabled=e.target.value.trim()!='DELETE'};
-$('#de').onclick=()=>{ls.s('tk:s',SD);ls.s('tk:h2',[]);ls.s('tk:vc',{});for(const k of Object.keys(localStorage))if(k.startsWith('tk:d:'))try{localStorage.removeItem(k)}catch(x){}home()}}
+$('#de').onclick=()=>{ls.s('tk:s',SD);ls.s('tk:h2',[]);ls.s('tk:vc',{});clearDailyResults()home()}}
 document.body.classList.toggle('lt',!!ls.g('tk:lt',0));
 const VCraw=ls.g('tk:vc',{}),VC=Object.create(null);if(VCraw&&typeof VCraw==='object'&&!Array.isArray(VCraw)){for(const [key,value] of Object.entries(VCraw).slice(-500)){if(typeof key==='string'&&key.length<=400&&value&&typeof value==='object'&&Number.isInteger(value.i)&&value.i>=-1&&value.i<=5&&[...TN,...RN,'Nothing landed'].includes(value.t)&&Number.isFinite(value.p)&&value.p>=0&&value.p<=100&&typeof value.a==='string'&&value.a.length<=120)VC[key]={i:value.i,t:value.t,p:value.p,a:value.a,u:0};}}
 const junk=n=>n.split(' ').some(w=>w.length>=4&&!/[aeiouy]/.test(w))||/(.)\1{3,}/.test(n)||/[^aeiouy\s\d]{6,}/.test(n);
