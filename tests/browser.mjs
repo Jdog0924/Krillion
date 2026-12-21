@@ -40,11 +40,13 @@ try {
   await page.locator("#d").click();
   await page.locator(".gm").waitFor();
   await page.locator("#lv").click();
+  await page.locator("#d").waitFor();
 
   await page.locator("#k").click();
   await page.locator('[data-k="history"]').click();
   await page.locator(".gm").waitFor();
   await page.locator("#lv").click();
+  await page.locator("#d").waitFor();
 
   await page.locator("#x").click();
   await page.locator("#lt").click();
