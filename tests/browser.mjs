@@ -60,7 +60,19 @@ try {
   await page.waitForURL("**/privacy.html");
   assert.match(await page.title(), /Privacy notice/);
 
-  assert.deepEqual(pageErrors, [], "Krillion must not throw runtime errors during navigation.");
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "localStorage", {
+      configurable: true,
+      get() { throw new DOMException("Storage disabled for this test", "SecurityError"); }
+    });
+  });
+  await page.goto("http://127.0.0.1:" + address.port, { waitUntil: "networkidle" });
+  await page.locator("#x").click();
+  await page.locator("#dl").fill("DELETE");
+  await page.locator("#de").click();
+  await page.locator("#d").waitFor();
+
+  assert.deepEqual(pageErrors, [], "Krillion must not throw when browser storage is unavailable or during navigation.");
   console.log("Krillion browser checks passed: daily dive, themed pack, stats, theme toggle, and privacy navigation.");
 } finally {
   await browser.close();
