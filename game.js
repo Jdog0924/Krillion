@@ -240,7 +240,7 @@ app.innerHTML=`<div class="gm ${hz?'h':''}" id="gm"><div class="hud"><div class=
 <button class="mn" id="menuLeave" type="button" title="Leave" aria-label="Leave current game"></button><button class="sd" id="sd">SND ${SND?'ON':'OFF'}</button>
 ${hz?'':`<div class="rul"><div class="ri" id="ri" style="transform:${rtx()}">${ruler()}</div><div class="you" style="top:42%">YOU<u></u></div></div>`}
 ${hz?'':`<div class="kc" id="kc">${krill(90,0,'bob')}<div class="sb" id="sb"></div></div>`}<div class="st" id="st"></div>${hz?htrk():''}</div>`;
-$('#barLeave').onclick=$('#menuLeave').onclick=home;$('#sd').onclick=e=>{SND=!SND;e.target.textContent='SND '+(SND?'ON':'OFF');beep(660)};
+$('#menuLeave').onclick=home;$('#sd').onclick=e=>{SND=!SND;e.target.textContent='SND '+(SND?'ON':'OFF');beep(660)};
 const kcEl=$('#kc');if(kcEl)kcEl.onclick=()=>{const k=kcEl.querySelector('img');k.setAttribute('class','');void k.getBoundingClientRect();k.setAttribute('class','kspin');const b=$('#sb');b.textContent=G.egg?pick(['KRILLIONAIRE!','ONE IN A KRILLION!','YOU’RE THE ONE!']):pick(['BLOB!','BLUB!','BLOOP!','BLUB BLUB!']);b.style.opacity=1;beep(520);
 for(let j=0;j<5;j++){const d=document.createElement('i');d.className='bub pt';d.style.cssText=`left:${50+R()*40}px;top:${R()*30}px;--z:${7+(R()*7|0)}px;width:var(--z);height:var(--z);--x:${(R()-.5)*50}px;--y:${-50-R()*60}px`;kcEl.appendChild(d);setTimeout(()=>d.remove(),1600)}
 setTimeout(()=>{b.style.opacity=0;k.setAttribute('class','bob')},900)};
