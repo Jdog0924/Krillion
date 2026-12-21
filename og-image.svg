@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#050b17"/>
+<path d="M0 430h1200M0 470h1200M0 510h1200" stroke="#142c48" stroke-width="2"/>
+<g fill="none" stroke="#173b55" stroke-width="3"><path d="M80 120h250v-40h170M900 100h220v110h-130M100 560h280v-70h150"/></g>
+<g transform="translate(820 150)">
+<path d="M-170 160 0 60 185 145 65 245-110 245Z" fill="#12324b" stroke="#37e0ff" stroke-width="5"/>
+<path d="m-110 155 55-65 90 0 70 55-70 60h-90Z" fill="#37e0ff"/>
+<path d="m105 145 85-60v120Z" fill="#ff4f86"/>
+<path d="m-55 95-35-70m55 70 5-80m35 80 45-65m-90 130-35 70m55-70 5 80m35-80 45 65" fill="none" stroke="#ffd43b" stroke-width="9" stroke-linecap="square"/>
+<circle cx="-5" cy="130" r="8" fill="#050b17"/>
+</g>
+<text x="90" y="185" fill="#37e0ff" font-family="monospace" font-size="28" letter-spacing="9">THE DAILY DIVE</text>
+<text x="82" y="300" fill="#e9f2ff" font-family="monospace" font-size="94" font-weight="700" letter-spacing="6">KRILLION</text>
+<text x="92" y="365" fill="#9bb4c9" font-family="monospace" font-size="30">7 prompts. One daily descent.</text>
+<text x="92" y="420" fill="#9bb4c9" font-family="monospace" font-size="22">A small trivia game with a deep-sea streak.</text>
+</svg>
