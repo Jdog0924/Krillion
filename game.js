@@ -383,7 +383,7 @@ done=function(g){_d(g);ks(g.i==5?1:0)};showQ=function(){ks(0);_s()}}
 const SUNG=['.....r.....','..r.ooo.r..','...ooooo...','..ooooooo..','r.ooooooo.r','..ooooooo..','...ooooo...','..r.ooo.r..','.....r.....'],SUNP={o:'#ffd43b',r:'#ffe98a'};
 {const _b=boatSVG,_h=home,q=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
 boatSVG=function(){let m=q(31,8,3,1,'#c9a227')+q(31,9,3,2,'#f1c27d')+q(31,11,3,3,'#3b82f6')+q(34,12,2,1,'#f1c27d')+q(31,14,1,2,'#334155')+q(33,14,1,2,'#334155')+q(39,8,1,16,'#fff');for(let k=0;k<4;k++)m+=q(36+k,11-k,1,1,'#6b4a2b');return _b().replace('</svg>',m+'</svg>')};
-home=function(){_h();const hm=document.querySelector('.hm');if(hm){const d=document.createElement('div');d.className='hsun';d.innerHTML=sp(SUNG,SUNP,66);hm.insertBefore(d,hm.children[1])}}}
+home=function(){PP=null;_h();const hm=document.querySelector('.hm');if(hm){const d=document.createElement('div');d.className='hsun';d.innerHTML=sp(SUNG,SUNP,66);hm.insertBefore(d,hm.children[1])}}}
 
 /* 5. geography scene extras */
 {const FIN=['..o..','.ooo.','ooooo'],PLN=['......oo..','oooooooooo','..rr..oo..'];
