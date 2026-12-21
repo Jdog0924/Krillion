@@ -26,6 +26,7 @@ assert.match(js, /pendingUnknown/);
 assert.match(js, /return\{i:2,t:'Mid-Water',p:\(G\.rev\?RPT:TP\)\[2\],a:name,u:1\}/);
 assert.match(js, /\$\('#p'\)\.onclick=party/);
 assert.match(js, /STATS &amp; SETTINGS<\/button>.*\+foot\(\)/s);
+assert.match(js, /s\.d\?Math\.round\(s\.tp\/s\.d\):0/);
 assert.match(js, /function loadDaily/);
 assert.match(js, /Object\.create\(null\)/);
 assert.doesNotMatch(js, /window\.claude|claude\.use|XMLHttpRequest|WebSocket|\bfetch\s*\(/);
