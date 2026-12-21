@@ -39,6 +39,12 @@ try {
   await page.goto("http://127.0.0.1:" + address.port, { waitUntil: "networkidle" });
   await page.locator("#d").click();
   await page.locator(".gm").waitFor();
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "Krillion must not scroll horizontally on a phone-sized viewport.");
+  await page.locator("#in").fill("zzzzzz");
+  await page.locator("#db").click();
+  await page.waitForFunction(() => Boolean(document.querySelector(".rv")) || Boolean(document.querySelector("#rj")?.textContent && document.querySelector("#rj").textContent !== "checking…"));
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "The active game screen must not overflow horizontally on mobile.");
   await page.locator("#lv").click();
   await page.locator("#d").waitFor();
 
