@@ -141,7 +141,7 @@ if(s){const v=s*1e4-i*100-j;if(v>bs){bs=v;best=[x,i,s<=40]}}}));
 if(!best)return{i:-1};return{i:best[1],a:tcase(best[0]),top:best[1]==0&&best[0]==T[0][0],fz:best[2]}}
 const rule=(q,name,typed)=>{const m=q.match(/starts with the letter (\w)/i),L=m&&m[1].toLowerCase(),w=(name+' '+typed).toLowerCase().split(/\s+/);if(m&&!w.some(x=>x[0]==L))return"DOESN'T START WITH "+L.toUpperCase()+". TRY AGAIN.";const em=q.match(/ends with the letter (\w)/i);if(em){const E=em[1].toLowerCase(),ew=z=>z.trim().toLowerCase().split(/\s+/).pop();if(!ew(name).endsWith(E)&&!ew(typed).endsWith(E))return"DOESN'T END WITH "+E.toUpperCase()+". TRY AGAIN."}if(/one-word name/.test(q)&&name.trim().split(/\s+/).length>1&&typed.trim().split(/\s+/).length>1)return'NEEDS A ONE-WORD NAME. TRY AGAIN.';return''};
 const VG=new Set('car,cars,team,thing,person,animal,food,place,name,band,sport,driver,player,song,country,idk,none,stuff,something,fruit,tree,bird,guy,man,woman,dude,famous,good,best,item,object,athlete,movie,show,brand,game,city,state,drink,flower,book'.split(','));
-async function getSM(){return null}
+
 function bet(p){const L=p.t.some(g=>g.length)?p.t:(entL(p.q)||p.t),o=[];(G.rev?[1,2]:[1,2,3]).forEach(i=>(L[i]||[]).slice(0,2).forEach(x=>{if(o.length<4&&!o.includes(x))o.push(x)}));if(!G.rev){const d=(L[4]||[])[0];if(d&&!o.includes(d))o.push(d)}return o.map(tcase).join(', ')}
 function statsPage(){const s=S(),c=s.c||[0,0,0,0,0,0],lt=ls.g('tk:lt',0);
 app.innerHTML=bar('STATS')+`<div class="pg"><div class="rs" style="padding:0"><h3>RARITY COUNTS</h3><div class="stats">${TN.map((n,i)=>`<div style="border-color:${TC[i]}">${n.toUpperCase()}<b style="color:${TC[i]}">${c[i]||0}</b></div>`).join('')}</div><h3>YOUR STATS</h3><div class="stats"><div>DIVES<b>${s.d}</b></div><div>BEST STREAK<b>${s.b}</b></div><div>RAREST EVER<b style="color:${s.r>=0?TC[s.r]:'#6b7f9a'}">${s.r>=0?TN[s.r].toUpperCase():'-'}</b></div><div>DEEPEST<b>${s.deep}m</b></div><div>AVG SCORE<b>${s.d?Math.round(s.tp/s.d):0}</b></div></div><h3>SETTINGS</h3><button class="pb" id="lt">${lt?'LIGHT':'DARK'} MODE · TAP TO SWITCH</button><h3>DELETE STATS</h3><input id="dl" aria-label="Type DELETE to confirm clearing local statistics" placeholder="type DELETE to confirm" style="width:100%;padding:12px;font-size:1.3rem;background:#07122a;border:3px solid #7a2a3a;color:#fff"><button class="pb" id="de" disabled>DELETE ALL STATS</button><p style="text-align:center;font:.5rem 'Press Start 2P';color:var(--mut);margin-top:26px">LOCAL ANSWER CHECK · NO ONLINE AI GRADER</p></div></div>`;
@@ -149,17 +149,9 @@ $('#barLeave').onclick=home;$('#lt').onclick=()=>{ls.s('tk:lt',lt?0:1);document.
 $('#dl').oninput=e=>{$('#de').disabled=e.target.value.trim()!='DELETE'};
 $('#de').onclick=()=>{ls.s('tk:s',SD);ls.s('tk:h2',[]);ls.s('tk:vc',{});for(const k of Object.keys(localStorage))if(k.startsWith('tk:d:'))try{localStorage.removeItem(k)}catch(x){}home()}}
 document.body.classList.toggle('lt',!!ls.g('tk:lt',0));
-const VCraw=ls.g('tk:vc',{}),VC=Object.create(null),AIP=()=>'';if(VCraw&&typeof VCraw==='object'&&!Array.isArray(VCraw)){for(const [key,value] of Object.entries(VCraw).slice(-500)){if(typeof key==='string'&&key.length<=400&&value&&typeof value==='object'&&Number.isInteger(value.i)&&value.i>=-1&&value.i<=5&&[...TN,...RN,'Nothing landed'].includes(value.t)&&Number.isFinite(value.p)&&value.p>=0&&value.p<=100&&typeof value.a==='string'&&value.a.length<=120)VC[key]={i:value.i,t:value.t,p:value.p,a:value.a,u:0};}}
+const VCraw=ls.g('tk:vc',{}),VC=Object.create(null);if(VCraw&&typeof VCraw==='object'&&!Array.isArray(VCraw)){for(const [key,value] of Object.entries(VCraw).slice(-500)){if(typeof key==='string'&&key.length<=400&&value&&typeof value==='object'&&Number.isInteger(value.i)&&value.i>=-1&&value.i<=5&&[...TN,...RN,'Nothing landed'].includes(value.t)&&Number.isFinite(value.p)&&value.p>=0&&value.p<=100&&typeof value.a==='string'&&value.a.length<=120)VC[key]={i:value.i,t:value.t,p:value.p,a:value.a,u:0};}}
 const junk=n=>n.split(' ').some(w=>w.length>=4&&!/[aeiouy]/.test(w))||/(.)\1{3,}/.test(n)||/[^aeiouy\s\d]{6,}/.test(n);
-async function judge2(p,a){const k=(G.rev?'r|':'n|')+p.q+'|'+nm(a);if(VC[k])return{...VC[k]};const L=grade2(p,a);let t=0,top=0,name=tcase(a),u=0,fz=0;const n0=nm(a);
-if(L.i>=0){const rm=rule(p.q,L.a,a);if(rm)return{bad:1,msg:rm};t=L.i;top=L.top;name=L.a;fz=L.fz}
-else if(n0.length<2||VG.has(n0))return{bad:1,why:'vague'};
-else if(junk(n0))return{i:-1,t:'Nothing landed',p:0,a:name,u:1};
-else{const rm=rule(p.q,name,a);if(rm)return{bad:1,msg:rm};await getSM();
-if(SM){let r=null;try{r=await Promise.race([SM.json(AIP(p,a),{modelTier:'quick'}),new Promise((_,j)=>setTimeout(()=>j({code:'timeout'}),9000))])}catch(e){if(e&&['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(e.code))SM=null}
-if(r&&r.ok===false){const o={bad:1,why:r.why};VC[k]=o;return o}
-if(r&&r.ok){t=Math.max(0,Math.min(4,r.tier|0));top=!!r.top;name=r.name||name;fz=nm(name)!=n0&&lev(nm(name),n0)<=Math.max(2,Math.round(n0.length*.3))}else u=1}else u=1}
-if(u)return{i:2,t:'Mid-Water',p:(G.rev?RPT:TP)[2],a:name,u:1};const i=G.rev?(top?5:t>=5?0:4-t):t,o={i,t:(G.rev?RN:TN)[i],p:(G.rev?RPT:TP)[i],a:name,u};if(!u&&!fz){VC[k]=o;ls.s('tk:vc',VC)}if(fz)return{sug:1,name:o.a,res:o};return o}
+/* Legacy remote answer grader removed. */
 const TE={
 mix:['a fruit','an animal','a country','a country in Asia','a food','a tree','a bird','a city','a job','a movie','a TV show','a video game','a brand','a vegetable','a candy','a tool','a superhero','a cartoon character','a restaurant chain','a dessert','a breakfast food','a soft drink','a snack','a color','a flower','an insect','a farm animal','a dog breed','a sea creature','a clothing item','a toy','a Disney movie','a holiday','a school subject','a kitchen appliance','a piece of furniture','a sport','a boy’s name','a girl’s name','a U.S. state','a musical instrument','a drink','a body part','something in a kitchen','something in a bathroom','something in a classroom','something you find at the beach','something in a garage','something you can wear','something that is red','something you find at the zoo','something in a backpack','something you find in a park','something in a bedroom','something with wheels','something you can eat for lunch'],
 sports:['an NBA team','an NFL team','an NFL quarterback','an MLB team','an NHL team','a soccer club','an Olympic sport','a famous athlete','a sport','a ball sport','a basketball player','a football player','a baseball player','a soccer player','a sports brand','a tennis player','a golfer','a stadium','a winter sport','a water sport','a sports team mascot'],
@@ -205,9 +197,8 @@ function loop(t){DN+=(DT-DN)*.025;const g=cx.createLinearGradient(0,0,0,H);g.add
 PT.forEach(p=>{p.y-=p.v;if(p.y<0)p.y=3000;cx.globalAlpha=p.a*(.6+.4*Math.sin(t/700+p.x));cx.fillStyle=DN>2200&&p.g?'#37e0ff':'#bfe8ff';{const bx=Math.round(p.x%W),by=Math.round(p.y%H);if(p.s>=3){const z=Math.round(p.s*2);cx.strokeStyle=cx.fillStyle;cx.lineWidth=1;cx.strokeRect(bx+.5,by+.5,z,z);cx.fillRect(bx+2,by+2,2,2)}else cx.fillRect(bx,by,p.s,p.s)}});
 FS.forEach(f=>{f.x+=f.v;if(f.x>W+60)f.x=-60;cx.globalAlpha=.3;cx.fillStyle='#000';FG.forEach((r,y)=>[...r].forEach((c,x)=>{if(c!='.')cx.fillRect(f.x+x*f.s,f.y%H+y*f.s,f.s,f.s)}))});
 cx.globalAlpha=1;requestAnimationFrame(loop)}requestAnimationFrame(loop);
-/* Claude judge */
-/* Remote AI grading is disabled in this local-only build. */
-let SM=null;
+/* Local answer grading */
+
 /* grading */
 const nm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/^(the|a|an|to)\s+/,'').replace(/[\s\-_]+/g,' ').replace(/[^\w\s]/g,'').trim();
 const AL={ye:'kanye west',kanye:'kanye west',snoop:'snoop dogg',kendrick:'kendrick lamar',leonardo:'da vinci',vangogh:'van gogh',jayz:'jay z',taytay:'taylor swift',bey:'beyonce',kobe:'kobe bryant'};
@@ -239,7 +230,7 @@ let wl='';for(let i=0;i<16;i++)wl+=`<i style="left:${Math.round(R()*92)}%;top:${
 app.innerHTML=`<div class="hm"><div class="hsky"></div><div class="hcl" style="left:4%;top:7%">${sp(CLG,CLP,170)}</div><div class="hcl" style="right:3%;top:20%">${sp(CLG,CLP,130)}</div><div class="hboat">${boatSVG()}</div><div class="hsea">${wl}</div>
 <div class="hc"><div class="hero"><div class="logo">KRILLION</div><div class="px sb2">THE DAILY DIVE</div><p>7 prompts · 25 seconds each · rarer answers sink deeper</p><small>deepest dive: ${s.deep}m · streak: ${s.streak}</small></div>
 <div class="hbt"><button class="pb pk" id="d">BEGIN DESCENT<small>${dd?`DONE TODAY · ${dd.pts*10}m · TAP TO SEE YOUR RESULTS`:'TODAY’S DAILY DIVE · SAME 7 FOR EVERYONE'}</small></button>
-<div class="sg"><button class="pb" id="u">KEEP DIVING ∞</button><button class="pb" id="r">PLANKTON PEAK</button><button class="pb" id="k">THEMED PACKS</button><button class="pb" id="p">PUFFER PARTY · BOT SIMULATION<small>Play against local divers. No online multiplayer.</small></button><button class="pb" id="x">STATS &amp; SETTINGS</button></div></div></div></div>`;
+<div class="sg"><button class="pb" id="u">KEEP DIVING ∞</button><button class="pb" id="r">PLANKTON PEAK</button><button class="pb" id="k">THEMED PACKS</button><button class="pb" id="p">PUFFER PARTY · BOT SIMULATION<small>Play against local divers. No online multiplayer.</small></button><button class="pb" id="x">STATS &amp; SETTINGS</button></div></div></div></div>`+foot();
 $('#d').onclick=()=>{if(dd){G={mode:'daily',rev:0,pk:'mix',pts:dd.pts,n:dd.n||7,list:dd.list||[],log:dd.log||[]};CT=TC;SP2=SPR;finish(1)}else start('daily',dly())};$('#u').onclick=()=>start('unl',unl('mix'));$('#r').onclick=()=>start('rev',unl('mix'),'mix',1);$('#k').onclick=packs;$('#p').onclick=party;
 $('#x').onclick=statsPage}
 function packs(){app.innerHTML=bar('THEMED PACKS')+`<div class="pg">${Object.keys(PK).map(k=>`<button class="pb" data-k="${k}">${PK[k]}<small>${PD[k]}</small></button>`).join('')}</div>`+foot();$('#barLeave').onclick=home;
@@ -431,5 +422,5 @@ if(c.some(x=>x.length>2&&(bf(x)||V.has(x))))return true;const m=w.match(/^(.*?)(
 real=w=>{if(base(w))return true;for(let i=4;i<=w.length-4;i++)if(base(w.slice(0,i))&&base(w.slice(i)))return true;return false},
 dictOK=a=>{const T=nm(a).split(' ').filter(t=>!/^\d+$/.test(t));return T.length>0&&T.every(t=>/^[a-z]{1,4}\d{1,3}$|^\d{1,3}[a-z]{2,}$/.test(t)||real(t))};
 window.dictOK=dictOK;
-const _j4=judge2;judge2=async function(p,a){const L=grade2(p,a);if(L.i<0){await getSM();if(!SM&&!dictOK(a))return{bad:1,why:'fake'}}return _j4(p,a)}}
+const _j4=judge2;judge2=async function(p,a){const L=grade2(p,a);if(L.i<0&&junk2(nm(a)))return{bad:1,why:'fake'};return _j4(p,a)}}
 /* ===== END PATCH 4 ===== */
