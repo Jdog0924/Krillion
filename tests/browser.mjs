@@ -83,6 +83,26 @@ try {
   assert.equal(await page.locator("#de").isEnabled(), true, "Stats deletion should require the confirmation word.");
   await page.locator("#de").click();
 
+  const blockedPage = await context.newPage();
+  blockedPage.on("pageerror", error => pageErrors.push(error.message));
+  blockedPage.on("dialog", dialog => dialog.accept());
+  blockedPage.on("request", request => {
+    const url = new URL(request.url());
+    if (url.hostname !== "127.0.0.1" && url.protocol !== "data:") externalRequests.push(request.url());
+  });
+  await blockedPage.addInitScript(() => {
+    Object.defineProperty(window, "localStorage", {
+      configurable: true,
+      get() { throw new DOMException("Storage disabled for this test", "SecurityError"); }
+    });
+  });
+  await blockedPage.goto(`http://127.0.0.1:${port}/`, { waitUntil: "domcontentloaded" });
+  await blockedPage.locator("#x").click();
+  await blockedPage.locator("#dl").fill("DELETE");
+  await blockedPage.locator("#de").click();
+  await blockedPage.locator("#d").waitFor();
+  await blockedPage.close();
+
   await page.setViewportSize({ width: 390, height: 844 });
   const mobile = await page.evaluate(() => ({
     viewport: window.innerWidth,
