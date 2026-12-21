@@ -47,6 +47,7 @@ try {
   const pageErrors = [];
   const externalRequests = [];
   page.on("pageerror", error => pageErrors.push(error.message));
+  page.on("dialog", dialog => dialog.accept());
   page.on("request", request => {
     const url = new URL(request.url());
     if (url.hostname !== "127.0.0.1" && url.protocol !== "data:") externalRequests.push(request.url());
