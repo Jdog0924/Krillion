@@ -11,7 +11,7 @@ Krillion is a standalone browser game built around quick trivia and guessing cha
 1. Open [Krillion](index.html) in a modern web browser.
 2. Play directly in the browser. No installation or build step is required.
 
-The game is contained in a single HTML file. Typography uses local system monospace fallbacks, so the game does not request fonts from a third-party service.
+The game uses a static HTML shell and a separate browser script. Typography uses local system monospace fallbacks, so the game does not request fonts from a third-party service. The daily challenge is keyed to the UTC date and resets at 00:00 UTC.
 
 ## Deploy to Vercel
 
@@ -19,7 +19,10 @@ The repository includes a `vercel.json` configuration for a static HTML deployme
 
 ## Project structure
 
-- `index.html`: the complete game, including its styles, question content, visuals, and game logic.
+- `index.html`: page shell, metadata, and visual styles.
+- `app.js`: game modes, question content, scoring, and local progress.
+- `privacy.html`, `terms.html`, `cookie-policy.html`: prototype notices describing current storage and behavior.
+- `favicon.svg`, `og-image.svg`: site icon and social preview.
 
 ## License
 
