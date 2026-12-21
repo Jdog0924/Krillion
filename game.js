@@ -149,7 +149,7 @@ $('#barLeave').onclick=home;$('#lt').onclick=()=>{ls.s('tk:lt',lt?0:1);document.
 $('#dl').oninput=e=>{$('#de').disabled=e.target.value.trim()!='DELETE'};
 $('#de').onclick=()=>{ls.s('tk:s',SD);ls.s('tk:h2',[]);ls.s('tk:vc',{});for(const k of Object.keys(localStorage))if(k.startsWith('tk:d:'))try{localStorage.removeItem(k)}catch(x){}home()}}
 document.body.classList.toggle('lt',!!ls.g('tk:lt',0));
-const VCraw=ls.g('tk:vc',{}),VC=Object.create(null);if(VCraw&&typeof VCraw==='object'&&!Array.isArray(VCraw)){for(const [key,value] of Object.entries(VCraw).slice(-500)){if(typeof key==='string'&&key.length<=400&&value&&typeof value==='object'&&Number.isInteger(value.i)&&value.i>=-1&&value.i<=5&&[...TN,...RN,'Nothing landed'].includes(value.t)&&Number.isFinite(value.p)&&value.p>=0&&value.p<=100&&typeof value.a==='string'&&value.a.length<=120)VC[key]={i:value.i,t:value.t,p:value.p,a:value.a,u:0};}}
+const VCraw=ls.g('tk:vc',{}),VC=Object.create(null),AIP=()=>'';if(VCraw&&typeof VCraw==='object'&&!Array.isArray(VCraw)){for(const [key,value] of Object.entries(VCraw).slice(-500)){if(typeof key==='string'&&key.length<=400&&value&&typeof value==='object'&&Number.isInteger(value.i)&&value.i>=-1&&value.i<=5&&[...TN,...RN,'Nothing landed'].includes(value.t)&&Number.isFinite(value.p)&&value.p>=0&&value.p<=100&&typeof value.a==='string'&&value.a.length<=120)VC[key]={i:value.i,t:value.t,p:value.p,a:value.a,u:0};}}
 const junk=n=>n.split(' ').some(w=>w.length>=4&&!/[aeiouy]/.test(w))||/(.)\1{3,}/.test(n)||/[^aeiouy\s\d]{6,}/.test(n);
 async function judge2(p,a){const k=(G.rev?'r|':'n|')+p.q+'|'+nm(a);if(VC[k])return{...VC[k]};const L=grade2(p,a);let t=0,top=0,name=tcase(a),u=0,fz=0;const n0=nm(a);
 if(L.i>=0){const rm=rule(p.q,L.a,a);if(rm)return{bad:1,msg:rm};t=L.i;top=L.top;name=L.a;fz=L.fz}
@@ -256,7 +256,7 @@ setTimeout(()=>{b.style.opacity=0;k.setAttribute('class','bob')},900)};
 showQ()}
 function showQ(){G.cur=G.list[G.i];G.st='q';G.busy=0;G.sug=null;G.egg=0;G.end=Date.now()+25000;
 for(let i=0;i<G.n;i++)$('#pq'+i).className=i<G.i?'d':i==G.i?'c':'';$('#pn').textContent=`PROMPT ${G.i+1} OF ${G.n}`;
-$('#st').innerHTML=`<div class="qc"><small>PROMPT ${G.i+1} OF ${G.n}</small><p>${G.cur.q}</p><em style="color:${G.rev?'#ffd43b':'#7f9bbd'}">&#9660; ${G.rev?'PLANKTON PEAK: SAY THE MOST OBVIOUS ANSWER EVERYONE WOULD SAY':G.mode=='pack'?'rarer answers move you farther along':'rarer answers sink deeper'} &#9660;</em></div><div class="ir"><div id="rj" aria-live="polite" aria-atomic="true"></div><div class="cr" id="cr">25</div><input id="in" aria-label="Enter your answer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type one answer…"><button class="pb" id="db">DIVE</button><div class="tbar"><i id="tb"></i></div></div>`;
+$('#st').innerHTML=`<div class="qc"><small>PROMPT ${G.i+1} OF ${G.n}</small><p>${esc(G.cur.q)}</p><em style="color:${G.rev?'#ffd43b':'#7f9bbd'}">&#9660; ${G.rev?'PLANKTON PEAK: SAY THE MOST OBVIOUS ANSWER EVERYONE WOULD SAY':G.mode=='pack'?'rarer answers move you farther along':'rarer answers sink deeper'} &#9660;</em></div><div class="ir"><div id="rj" aria-live="polite" aria-atomic="true"></div><div class="cr" id="cr">25</div><input id="in" aria-label="Enter your answer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type one answer…"><button class="pb" id="db">DIVE</button><div class="tbar"><i id="tb"></i></div></div>`;
 const inp=$('#in');inp.focus({preventScroll:true});inp.oninput=()=>{if(G.sug){G.sug=null;$('#rj').textContent=''}};inp.onkeydown=e=>{if(e.key=='Enter'){e.stopPropagation();sub()}};$('#db').onclick=()=>sub();
 clearInterval(tm);tm=setInterval(()=>{if(G.st!='q')return;const t=(G.end-Date.now())/1000,b=$('#tb');if(!b)return;b.style.width=Math.max(0,t)/25*100+'%';b.style.background=t>12.5?'#37e0ff':t>5?'#fbbf24':'#f43f5e';$('#cr').textContent=Math.max(0,Math.ceil(t));if(t<=0&&!G.busy)sub(1)},100)}
 function acc(){const z=G.sug;if(!z||G.st!='q')return;G.sug=null;done(z.res)}
@@ -298,7 +298,7 @@ const share=`Krillion ${G.mode=='daily'?today():'dive'}\n${m}m · ${BX[me][2]}\n
 app.innerHTML=bar(G.mode=='daily'?'DAILY DIVE':'DIVE',rep?'TODAY’S RESULTS':'DIVE #'+s.d+' COMPLETE')+`<div class="rs"><div class="sc2">${G.pts}<small>-${(G.rev?Math.max(0,7000-m):m).toLocaleString()}m</small></div>
 <h3>HOW YOU RANK TODAY</h3><svg viewBox="0 0 860 170" width="100%"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#37e0ff" stop-opacity=".5"/><stop offset="1" stop-color="#37e0ff" stop-opacity="0"/></linearGradient></defs><path d="${pth}L850 150L10 150Z" fill="url(#gg)"/><path d="${pth}" fill="none" stroke="#37e0ff" stroke-width="3"/><line x1="${yx}" x2="${yx}" y1="20" y2="150" stroke="#ff4f86" stroke-width="3"/><circle cx="${yx}" cy="20" r="6" fill="#ff4f86"/><text x="${yx}" y="168" fill="#ff4f86" font-size="14" text-anchor="middle" font-family="Press Start 2P">YOU</text></svg>
 <div class="cyan">BETTER THAN ${pc}% OF A SIMULATED CROWD</div><div style="color:var(--mut)">estimated curve, not real players</div>
-${bf?`<h3>${G.rev?'MOST OBVIOUS FIND':'RAREST FIND'}</h3><div style="border:3px solid ${CT[bf.i]};padding:12px;font-size:1.5rem;background:#0b1830"><b style="display:block;font:.7rem 'Press Start 2P';color:${CT[bf.i]};margin-bottom:6px">${bf.t.toUpperCase()} · +${bf.p}</b>${esc(bf.a)}<div style="color:var(--mut);font-size:1.1rem">${esc(bf.q)}</div></div>`:''}<h3>YOUR ANSWERS</h3>${G.log.map((l,i)=>`<details class="dt"><summary><b style="color:${l.i>=0?CT[l.i]:'#6b7f9a'}">${l.i>=0?l.t.toUpperCase():'NOTHING LANDED'} +${l.p}</b> · ${esc(l.a)}</summary><p>${G.list[i].q}</p><p>BETTER ANSWERS: ${bet(G.list[i])||'none to suggest'}</p></details>`).join('')}
+${bf?`<h3>${G.rev?'MOST OBVIOUS FIND':'RAREST FIND'}</h3><div style="border:3px solid ${CT[bf.i]};padding:12px;font-size:1.5rem;background:#0b1830"><b style="display:block;font:.7rem 'Press Start 2P';color:${CT[bf.i]};margin-bottom:6px">${bf.t.toUpperCase()} · +${bf.p}</b>${esc(bf.a)}<div style="color:var(--mut);font-size:1.1rem">${esc(bf.q)}</div></div>`:''}<h3>YOUR ANSWERS</h3>${G.log.map((l,i)=>`<details class="dt"><summary><b style="color:${l.i>=0?CT[l.i]:'#6b7f9a'}">${l.i>=0?l.t.toUpperCase():'NOTHING LANDED'} +${l.p}</b> · ${esc(l.a)}</summary><p>${esc(G.list[i].q)}</p><p>BETTER ANSWERS: ${esc(bet(G.list[i])||'none to suggest')}</p></details>`).join('')}
 <h3>THE BEARING</h3>${BX.map((b,i)=>`<div class="br" style="${i==me?'background:#12254a':'opacity:.7'}"><b style="color:${TC[b[3]]}">${Math.round(b[0]*k)}${b[1]>1e8?'+':'-'+(b[1]>1e8?'':Math.round(b[1]*k))}</b><span>${b[4]}</span></div>`).join('')}
 <div class="row2"><button class="pb pk" id="cp">COPY RESULT</button><button class="pb cy" id="u">KEEP DIVING ∞</button><button class="pb" id="hm">HOME</button></div>
 <h3>YOUR STATS</h3><div class="stats"><div>DIVES DONE<b>${s.d}</b></div><div>BEST STREAK<b>${s.b}</b></div><div>RAREST FIND<b style="color:${s.r>=0?TC[s.r]:'#6b7f9a'}">${s.r>=0?TN[s.r].toUpperCase():'-'}</b></div><div>DEEPEST<b>${s.deep}m</b></div><div>AVG SCORE<b>${Math.round(s.tp/s.d)}</b></div></div>${foot()}</div>`;
@@ -359,15 +359,19 @@ home();
 ENT.unshift([/holiday/,'christmas,thanksgiving,halloween,easter,new years day,valentines day,fourth of july,independence day|new years eve,memorial day,labor day,hanukkah,st patricks day,mothers day,fathers day|cinco de mayo,martin luther king day,veterans day,presidents day,groundhog day,diwali,kwanzaa|ramadan,eid,passover,mardi gras,april fools day,juneteenth,columbus day|yom kippur,rosh hashanah,boxing day,epiphany,lunar new year,holi|arbor day,flag day,bastille day,oktoberfest,midsummer,walpurgis night']);
 {const _g2=grade2;grade2=function(p,a){if(p.th&&!p.t.some(g=>g.length)){const c=s=>s.toLowerCase().replace(/[.’']/g,''),f=P.find(x=>c(x.q)==c('Name '+p.th));if(f)p={...p,t:f.t}}return _g2(p,a)}}
 const junk2=n=>n.split(' ').some(w=>w.length>=4&&!/[aeiouy]/.test(w))||/(.)\1{3,}/.test(n)||/[^aeiouy\s\d]{6,}/.test(n)||/(asdf|qwer|zxcv|sdfg|dfgh|fghj|hjkl|jkjk|wasd)/.test(n);
-async function judge2(p,a){const k=(G.rev?'r|':'n|')+p.q+'|'+nm(a);if(VC[k])return{...VC[k]};const L=grade2(p,a);let t=0,top=0,name=tcase(a),fz=0;const n0=nm(a);
+async function judge2(p,a){
+const k=(G.rev?'r|':'n|')+p.q+'|'+nm(a);
+if(VC[k])return{...VC[k]};
+const L=grade2(p,a);let t=0,top=0,name=tcase(a),fz=0;const n0=nm(a);
 if(L.i>=0){const rm=rule(p.q,L.a,a);if(rm)return{bad:1,msg:rm};t=L.i;top=L.top;name=L.a;fz=L.fz}
 else if(n0.length<3||VG.has(n0))return{bad:1,why:'vague'};
 else if(junk2(n0))return{bad:1,why:'fake'};
-else{const rm=rule(p.q,name,a);if(rm)return{bad:1,msg:rm};await getSM();t=2;
-if(SM){let r=null;try{r=await Promise.race([SM.json(AIP(p,a),{modelTier:'quick'}),new Promise((_,j)=>setTimeout(()=>j({code:'timeout'}),9000))])}catch(e){if(e&&['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(e.code))SM=null}
-if(r&&r.ok===false)return{bad:1,why:r.why};
-if(r&&r.ok){t=Math.max(0,Math.min(4,r.tier|0));top=!!r.top;name=r.name||name;fz=nm(name)!=n0&&lev(nm(name),n0)<=Math.max(2,Math.round(n0.length*.3))}}}
-const i=G.rev?(top?5:t>=5?0:4-t):t,o={i,t:(G.rev?RN:TN)[i],p:(G.rev?RPT:TP)[i],a:name,u:0};if(!fz){VC[k]=o;ls.s('tk:vc',VC)}if(fz)return{sug:1,name:o.a,res:o};return o}
+else{const rm=rule(p.q,name,a);if(rm)return{bad:1,msg:rm};return{i:2,t:'Mid-Water',p:(G.rev?RPT:TP)[2],a:name,u:1}}
+const i=G.rev?(top?5:t>=5?0:4-t):t,o={i,t:(G.rev?RN:TN)[i],p:(G.rev?RPT:TP)[i],a:name,u:0};
+if(!fz){VC[k]=o;ls.s('tk:vc',VC)}
+if(fz)return{sug:1,name:o.a,res:o};
+return o
+}
 
 /* 2. "Nothing landed - try again" in every mode */
 async function sub(to){if(G.st!='q'||G.busy)return;const inp=$('#in'),a=inp.value.trim();if(G.sug&&(to||nm(a)==G.sk)){acc();return}if(!a&&!to)return;G.busy=1;const rj=$('#rj');rj.style.color='';rj.textContent=a&&!to?'checking…':'';$('#db').disabled=true;
