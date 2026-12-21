@@ -46,6 +46,8 @@ try {
   await page.locator('[data-k="history"]').click();
   await page.locator(".gm").waitFor();
   await page.locator("#lv").click();
+  await page.locator('[data-k="history"]').waitFor();
+  await page.locator("#lv").click();
   await page.locator("#d").waitFor();
 
   await page.locator("#x").click();
