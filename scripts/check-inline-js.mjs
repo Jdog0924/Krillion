@@ -2,16 +2,22 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
-  .map((match) => match[1])
-  .filter((source) => source.trim().length > 0);
+const app = readFileSync(new URL("../app.js", import.meta.url), "utf8");
 
-if (scripts.length === 0) {
-  throw new Error("No inline JavaScript was found in index.html.");
+if (!/<script\s+src=["']\/app\.js["'][^>]*defer[^>]*><\/script>/i.test(html)) {
+  throw new Error("Krillion must load its application from /app.js with defer.");
 }
+const inlineScripts = [...html.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)]
+  .filter((match) => match[1].trim().length > 0);
+if (inlineScripts.length) throw new Error("Unexpected inline JavaScript remains in index.html.");
 
-scripts.forEach((source, index) => {
-  new vm.Script(source, { filename: "index.html:inline-script-" + (index + 1) });
-});
-
-console.log("Validated " + scripts.length + " inline script(s).");
+new vm.Script(app, { filename: "app.js" });
+if (!app.includes("new Date().toISOString().slice(0,10)")) {
+  throw new Error("Daily challenge keys must use one UTC date across time zones.");
+}
+if (app.includes("POWERED BY SUTTON AI")) throw new Error("Unsupported Sutton AI power claim remains.");
+if (app.includes("PUFFER PARTY (WORK IN PROGRESS)")) throw new Error("Disabled unfinished mode is still advertised.");
+for (const path of ["/privacy.html", "/terms.html", "/cookie-policy.html", "/favicon.svg", "/og-image.svg"]) {
+  if (!html.includes(path) && !app.includes(path)) throw new Error("Missing link or asset: " + path);
+}
+console.log("Krillion external script and product-baseline checks passed.");
