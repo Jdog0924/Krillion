@@ -7,6 +7,10 @@ const app = readFileSync(new URL("../app.js", import.meta.url), "utf8");
 if (!/<script\s+src=["']\/app\.js["'][^>]*defer[^>]*><\/script>/i.test(html)) {
   throw new Error("Krillion must load its application from /app.js with defer.");
 }
+if ((html.match(/name="twitter:card"/g) || []).length !== 1) {
+  throw new Error("The page must declare exactly one Twitter card type.");
+}
+
 const inlineScripts = [...html.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)]
   .filter((match) => match[1].trim().length > 0);
 if (inlineScripts.length) throw new Error("Unexpected inline JavaScript remains in index.html.");
