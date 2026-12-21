@@ -29,7 +29,7 @@ assert.match(js, /STATS &amp; SETTINGS<\/button>.*\+foot\(\)/s);
 assert.match(js, /s\.d\?Math\.round\(s\.tp\/s\.d\):0/);
 assert.match(js, /function loadDaily/);
 assert.match(js, /Object\.create\(null\)/);
-assert.doesNotMatch(js, /window\.claude|claude\.use|XMLHttpRequest|WebSocket|\bfetch\s*\(/);
+assert.doesNotMatch(js, /window\.claude|claude\.use|\bAIP\b|\bSM\b|getSM\(|XMLHttpRequest|WebSocket|\bfetch\s*\(/);
 assert.match(css, /@font-face/);
 assert.match(css, /prefers-reduced-motion/);
 assert.match(css, /:focus-visible/);
