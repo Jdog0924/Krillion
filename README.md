@@ -11,7 +11,7 @@ Krillion is a standalone browser game built around quick trivia and guessing cha
 1. Open [Krillion](index.html) in a modern web browser.
 2. Play directly in the browser. No installation or build step is required.
 
-The game is contained in a single HTML file. Google Fonts are loaded online for the intended retro typography; fallback monospace fonts are provided.
+The game is contained in a single HTML file. Typography uses local system monospace fallbacks, so the game does not request fonts from a third-party service.
 
 ## Deploy to Vercel
 
