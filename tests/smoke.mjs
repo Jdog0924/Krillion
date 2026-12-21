@@ -28,6 +28,7 @@ assert.match(js, /\$\('#p'\)\.onclick=party/);
 assert.match(js, /STATS &amp; SETTINGS<\/button>.*\+foot\(\)/s);
 assert.match(js, /s\.d\?Math\.round\(s\.tp\/s\.d\):0/);
 assert.match(js, /function loadDaily/);
+assert.ok(!js.includes("$('#barLeave').onclick=$('#menuLeave').onclick=home;"));
 assert.ok(js.includes('visibilitychange'));
 assert.ok(js.includes('startDiveTimer'));
 assert.ok(js.includes('startPartyTimer'));
