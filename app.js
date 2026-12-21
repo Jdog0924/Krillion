@@ -70,6 +70,7 @@ const NEWD=[
 ];D.push(...NEWD);const P=D.map(([pk,q,t])=>({pk,q,t:t.split('|').map(g=>g.split(','))}));
 const $=s=>document.querySelector(s),app=$('#app'),R=Math.random,pick=a=>a[Math.floor(R()*a.length)];
 const ls={g:(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const clearDailyResults=()=>{try{for(const k of Object.keys(localStorage))if(k.startsWith('tk:d:'))localStorage.removeItem(k)}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),tcase=s=>s.trim().replace(/\b\w/g,c=>c.toUpperCase());
 const today=()=>new Date().toISOString().slice(0,10);
 function rng(s){let a=[...s].reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619),2166136261)>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
