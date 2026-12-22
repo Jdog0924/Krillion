@@ -63,7 +63,7 @@ try {
   await page.locator("#k").click();
   await page.locator("[data-k]").first().click();
   await page.locator("#in").waitFor();
-  await page.locator("#barLeave").click();
+  await page.locator("#menuLeave").click();
 
   await page.locator("#p").click();
   await page.locator("#ci").fill("browser test message");
