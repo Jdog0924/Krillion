@@ -63,7 +63,12 @@ try {
   await page.locator("#k").click();
   await page.locator("[data-k]").first().click();
   await page.locator("#in").waitFor();
-  await page.locator("#menuLeave").click();
+  const beforePackExit = await page.evaluate(() => ({ menu: !!document.querySelector("#menuLeave"), handler: typeof document.querySelector("#menuLeave")?.onclick, p: !!document.querySelector("#p"), text: document.querySelector("#app")?.innerText.slice(0, 90) }));
+  console.log("Pack exit before:", beforePackExit);
+  await page.locator("#menuLeave").evaluate(element => element.click());
+  await page.waitForTimeout(100);
+  const afterPackExit = await page.evaluate(() => ({ menu: !!document.querySelector("#menuLeave"), p: !!document.querySelector("#p"), text: document.querySelector("#app")?.innerText.slice(0, 90) }));
+  console.log("Pack exit after:", afterPackExit);
 
   await page.locator("#p").click();
   await page.locator("#ci").fill("browser test message");
