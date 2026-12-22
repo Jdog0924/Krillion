@@ -238,7 +238,7 @@ function packs(){app.innerHTML=bar('THEMED PACKS')+`<div class="pg">${Object.key
 app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>start('pack',unl(b.dataset.k),b.dataset.k))}
 function start(mode,list,pk,rev){G={mode,list,pk:pk||'mix',rev:!!rev,i:0,pts:0,log:[],n:list.length,st:'q'};const hz=G.pk!='mix';DT=dep();CT=G.rev?RC:TC;SP2=G.rev?RSP:SPR;
 app.innerHTML=`<div class="gm ${hz?'h':''}" id="gm"><div class="hud"><div class="hb"><span>DEPTH</span><b id="dp">${dep().toLocaleString()}m</b></div><div class="pr"><div>${Array.from({length:G.n},(_,i)=>`<i id="pq${i}"></i>`).join('')}</div><small id="pn"></small></div><div class="hb s"><span>SCORE</span><b id="sc">${G.pts}</b></div></div>
-<button class="mn" id="menuLeave" type="button" title="Leave" aria-label="Leave current game"></button><button class="sd" id="sd">SND ${SND?'ON':'OFF'}</button>
+<button class="mn" id="menuLeave" type="button" title="${hz?'Return to themed packs':'Leave current game'}" aria-label="${hz?'Return to themed packs':'Leave current game'}"></button><button class="sd" id="sd">SND ${SND?'ON':'OFF'}</button>
 ${hz?'':`<div class="rul"><div class="ri" id="ri" style="transform:${rtx()}">${ruler()}</div><div class="you" style="top:42%">YOU<u></u></div></div>`}
 ${hz?'':`<div class="kc" id="kc">${krill(90,0,'bob')}<div class="sb" id="sb"></div></div>`}<div class="st" id="st"></div>${hz?htrk():''}</div>`;
 $('#menuLeave').onclick=home;$('#sd').onclick=e=>{SND=!SND;e.target.textContent='SND '+(SND?'ON':'OFF');beep(660)};
