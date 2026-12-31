@@ -193,14 +193,15 @@ function drawCV(){const c=$('#cvs');if(!c)return;cc=c.getContext('2d');cc.fillSt
 /* sound */
 let AC,SND=0;const beep=(f,d=.09)=>{if(!SND)return;try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=f;g.gain.value=.04;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}};
 /* ocean canvas */
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const cv=$('#bg'),cx=cv.getContext('2d');let W,H,DT=0,DN=0;const PT=[],FS=[],ZC=[[0,[16,92,140]],[1000,[10,52,100]],[3000,[7,22,50]],[5000,[4,10,26]],[7000,[1,3,8]]];
 function zc(d){d=Math.max(0,Math.min(7000,d));let i=1;while(i<4&&d>ZC[i][0])i++;const a=ZC[i-1],b=ZC[i],t=(d-a[0])/(b[0]-a[0]);return a[1].map((v,k)=>Math.round(v+(b[1][k]-v)*t))}
 function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
 for(let i=0;i<110;i++)PT.push({x:R()*3000,y:R()*3000,s:2+R()*2,a:.2+R()*.5,v:.1+R()*.3,g:R()<.3});
 for(let i=0;i<7;i++)FS.push({x:R()*3000,y:R()*3000,s:3+R()*3,v:.3+R()*.6});
-function loop(t){DN+=(DT-DN)*.025;const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,`rgb(${zc(DN)})`);g.addColorStop(1,`rgb(${zc(DN+900)})`);cx.fillStyle=g;cx.fillRect(0,0,W,H);
-PT.forEach(p=>{p.y-=p.v;if(p.y<0)p.y=3000;cx.globalAlpha=p.a*(.6+.4*Math.sin(t/700+p.x));cx.fillStyle=DN>2200&&p.g?'#37e0ff':'#bfe8ff';{const bx=Math.round(p.x%W),by=Math.round(p.y%H);if(p.s>=3){const z=Math.round(p.s*2);cx.strokeStyle=cx.fillStyle;cx.lineWidth=1;cx.strokeRect(bx+.5,by+.5,z,z);cx.fillRect(bx+2,by+2,2,2)}else cx.fillRect(bx,by,p.s,p.s)}});
-FS.forEach(f=>{f.x+=f.v;if(f.x>W+60)f.x=-60;cx.globalAlpha=.3;cx.fillStyle='#000';FG.forEach((r,y)=>[...r].forEach((c,x)=>{if(c!='.')cx.fillRect(f.x+x*f.s,f.y%H+y*f.s,f.s,f.s)}))});
+function loop(t){DN=motion.matches?DT:DN+(DT-DN)*.025;const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,`rgb(${zc(DN)})`);g.addColorStop(1,`rgb(${zc(DN+900)})`);cx.fillStyle=g;cx.fillRect(0,0,W,H);
+PT.forEach(p=>{if(!motion.matches)p.y-=p.v;if(p.y<0)p.y=3000;cx.globalAlpha=p.a*(motion.matches?.8:.6+.4*Math.sin(t/700+p.x));cx.fillStyle=DN>2200&&p.g?'#37e0ff':'#bfe8ff';{const bx=Math.round(p.x%W),by=Math.round(p.y%H);if(p.s>=3){const z=Math.round(p.s*2);cx.strokeStyle=cx.fillStyle;cx.lineWidth=1;cx.strokeRect(bx+.5,by+.5,z,z);cx.fillRect(bx+2,by+2,2,2)}else cx.fillRect(bx,by,p.s,p.s)}});
+FS.forEach(f=>{if(!motion.matches)f.x+=f.v;if(f.x>W+60)f.x=-60;cx.globalAlpha=.3;cx.fillStyle='#000';FG.forEach((r,y)=>[...r].forEach((c,x)=>{if(c!='.')cx.fillRect(f.x+x*f.s,f.y%H+y*f.s,f.s,f.s)}))});
 cx.globalAlpha=1;requestAnimationFrame(loop)}requestAnimationFrame(loop);
 /* Claude judge */
 let SM=null;try{window.claude&&claude.use('sample').then(s=>SM=s).catch(()=>{})}catch(e){}
@@ -221,7 +222,7 @@ const bar=(m,r)=>`<div class="bar"><button class="lv" id="lv">&lt; LEAVE</button
 const ruler=()=>{let h='';for(let m=0;m<=7000;m+=20)h+=`<i class="${m%100?'':'m'}" style="top:${m*1.6}px"></i>`+(m%100?'':`<b style="top:${m*1.6}px">-${m.toLocaleString()}m</b>`);return h};
 const rtx=()=>`translateY(${Math.round(innerHeight*.42-dep()*1.6)}px)`;
 const htrk=()=>CV[G.pk]?cvTrack():`<div class="htk" style="background:${HB[G.pk]}">${HS[G.pk].map(([g,p,l,w,b])=>`<div class="dx" style="left:${l}%;bottom:${b}px">${sp(g,p,w)}</div>`).join('')}<div class="k" id="kk" style="left:${4+fr()*84}%;bottom:40px">${krill(56,0,'bob')}</div></div>`;
-function cnt(el,to,suf){const f=parseInt(el.textContent.replace(/\D/g,''))||0,t0=performance.now();(function s(t){const p=Math.min(1,(t-t0)/1300);el.textContent=Math.round(f+(to-f)*p).toLocaleString()+suf;if(p<1)requestAnimationFrame(s)})(t0)}
+function cnt(el,to,suf){if(motion.matches){el.textContent=to.toLocaleString()+suf;return}const f=parseInt(el.textContent.replace(/\D/g,''))||0,t0=performance.now();(function s(t){const p=Math.min(1,(t-t0)/1300);el.textContent=Math.round(f+(to-f)*p).toLocaleString()+suf;if(p<1)requestAnimationFrame(s)})(t0)}
 /* home scene */
 const CLG=['....oooooo....','..oooooooooo..','oooooooooooooo','oooooooooooooo','.sssssssssssss'],CLP={o:'#fff',s:'#cfe6f8'};
 function boatSVG(){const Wd=40,Ht=26,g=Array.from({length:Ht},()=>Array(Wd).fill('.')),r=(x,y,w,h,c)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)g[j][i]=c};
@@ -265,17 +266,17 @@ $('#st').innerHTML=`<div class="rv"><div class="gl" style="--c:${g.i==5?'#ff4f7b
 G.lk=Date.now()+700;G.egg=g.i==5;$('#nb').onclick=()=>{if(Date.now()<G.lk)return;G.i++;G.i>=G.n?finish():showQ()};setTimeout(()=>{const n=$('#nb');if(n&&G.st=='r')n.focus({preventScroll:true})},720);
 cnt($('#dp'),dep(),'m');$('#sc').textContent=G.pts;DT=dep();const ri=$('#ri');if(ri)ri.style.transform=rtx();const k=$('#kk');if(k)k.style.left=CV[G.pk]?segx(G.i+1):4+fr()*84+'%';
 mood(g.i);fx(g.i);beep(g.i<0?150:220+g.i*110,.15)}
-function fx(i){const F=$('#fx'),W=innerWidth,H=innerHeight;
+function fx(i){if(motion.matches)return;const F=$('#fx'),W=innerWidth,H=innerHeight;
 const add=(h,c,cl)=>{const d=document.createElement('div');d.style.cssText='position:absolute;'+c;d.className=cl||'';d.innerHTML=h;F.appendChild(d);setTimeout(()=>d.remove(),2700)};
 const bst=(n,h)=>{for(let j=0;j<n;j++)add(h,`left:${R()*W}px;top:${H*.5+R()*H*.4}px;--x:${(R()-.5)*320}px;--y:${-100-R()*H*.5}px`,'pt')};
-const sq=(c,s)=>`<i style="display:block;width:${s}px;height:${s}px;background:${c}"></i>`,fl=c=>add('',`inset:0;background:${c};animation:fl .8s forwards`);
-const rum=()=>{document.body.classList.add('rum');setTimeout(()=>document.body.classList.remove('rum'),1000)};
+const sq=(c,s)=>`<i style="display:block;width:${s}px;height:${s}px;background:${c}"></i>`;
+
 if(i==0)bst(6,sq('#fff',6));
 else if(i==1)for(let j=0;j<5;j++)add(sp(SC,{o:'#6fd3ff',d:'#3aa9d6',l:'#d8f6ff',f:'#9fe9ff',k:'#06222b',w:'#fff'},44),`top:${18+j*13}%;animation-delay:${j*.18}s`,'swim');
 else if(i==2)bst(16,sq('#4ade80',10));
-else if(i==3){fl('#ff1f1f');rum();bst(18,sq('#ff4d4d',10))}
-else if(i==4){fl('#9b4dff');bst(30,sq('#b36bff',12))}
-else if(i==5){fl('#ffd43b');rum();bst(90,krill(34,0))}}
+else if(i==3){bst(18,sq('#ff4d4d',10))}
+else if(i==4){bst(30,sq('#b36bff',12))}
+else if(i==5){bst(24,krill(34,0))}}
 /* results */
 const BR=[[0,150,'Plankton',0,'Surface level. Lots of ocean left.'],[151,250,'Schooler',1,'Keeping pace with the school.'],[251,350,'Rare',3,'Rare. Past the thermocline.'],[351,449,'Deep Cut',4,'Deep cut. Properly deep.'],[450,1e9,'One in a Krillion',5,'One in a krillion. Trench dweller.']];
 const BRR=[[0,150,'Deep Cut',4,'Still down in the trench.'],[151,250,'Rare',3,'Rare answers keep you deep.'],[251,350,'Mid-Water',2,'Rising through the water.'],[351,449,'Schooler',1,'Nearly at the surface.'],[450,1e9,'Plankton Peak',0,'Peak plankton. Everybody said it.']];

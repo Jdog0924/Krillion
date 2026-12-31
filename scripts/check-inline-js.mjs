@@ -21,7 +21,8 @@ if (!app.includes("new Date().toISOString().slice(0,10)")) {
 }
 if (app.includes("POWERED BY SUTTON AI")) throw new Error("Unsupported Sutton AI power claim remains.");
 if (app.includes("PUFFER PARTY (WORK IN PROGRESS)")) throw new Error("Disabled unfinished mode is still advertised.");
-for (const path of ["/privacy.html", "/terms.html", "/cookie-policy.html", "/favicon.svg", "/og-image.svg"]) {
+for (const path of ["/privacy.html", "/terms.html", "/cookie-policy.html", "/favicon.svg", "/og-image.jpg"]) {
   if (!html.includes(path) && !app.includes(path)) throw new Error("Missing link or asset: " + path);
 }
+if (readFileSync(new URL("../og-image.jpg", import.meta.url)).subarray(0, 2).toString("hex") !== "ffd8") throw new Error("Missing JPEG social preview.");
 console.log("Krillion external script and product-baseline checks passed.");
