@@ -196,13 +196,21 @@ let AC,SND=0;const beep=(f,d=.09)=>{if(!SND)return;try{AC=AC||new AudioContext()
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const cv=$('#bg'),cx=cv.getContext('2d');let W,H,DT=0,DN=0;const PT=[],FS=[],ZC=[[0,[16,92,140]],[1000,[10,52,100]],[3000,[7,22,50]],[5000,[4,10,26]],[7000,[1,3,8]]];
 function zc(d){d=Math.max(0,Math.min(7000,d));let i=1;while(i<4&&d>ZC[i][0])i++;const a=ZC[i-1],b=ZC[i],t=(d-a[0])/(b[0]-a[0]);return a[1].map((v,k)=>Math.round(v+(b[1][k]-v)*t))}
-function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();
 for(let i=0;i<110;i++)PT.push({x:R()*3000,y:R()*3000,s:2+R()*2,a:.2+R()*.5,v:.1+R()*.3,g:R()<.3});
 for(let i=0;i<7;i++)FS.push({x:R()*3000,y:R()*3000,s:3+R()*3,v:.3+R()*.6});
-function loop(t){DN=motion.matches?DT:DN+(DT-DN)*.025;const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,`rgb(${zc(DN)})`);g.addColorStop(1,`rgb(${zc(DN+900)})`);cx.fillStyle=g;cx.fillRect(0,0,W,H);
+let oceanFrame=null;
+function queueOceanFrame(){if(oceanFrame===null&&!document.hidden)oceanFrame=requestAnimationFrame(loop)}
+function stopOceanFrame(){if(oceanFrame!==null){cancelAnimationFrame(oceanFrame);oceanFrame=null}}
+function setOceanDepth(depth){DT=depth;queueOceanFrame()}
+function loop(t){oceanFrame=null;if(document.hidden)return;DN=motion.matches?DT:DN+(DT-DN)*.025;const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,`rgb(${zc(DN)})`);g.addColorStop(1,`rgb(${zc(DN+900)})`);cx.fillStyle=g;cx.fillRect(0,0,W,H);
 PT.forEach(p=>{if(!motion.matches)p.y-=p.v;if(p.y<0)p.y=3000;cx.globalAlpha=p.a*(motion.matches?.8:.6+.4*Math.sin(t/700+p.x));cx.fillStyle=DN>2200&&p.g?'#37e0ff':'#bfe8ff';{const bx=Math.round(p.x%W),by=Math.round(p.y%H);if(p.s>=3){const z=Math.round(p.s*2);cx.strokeStyle=cx.fillStyle;cx.lineWidth=1;cx.strokeRect(bx+.5,by+.5,z,z);cx.fillRect(bx+2,by+2,2,2)}else cx.fillRect(bx,by,p.s,p.s)}});
 FS.forEach(f=>{if(!motion.matches)f.x+=f.v;if(f.x>W+60)f.x=-60;cx.globalAlpha=.3;cx.fillStyle='#000';FG.forEach((r,y)=>[...r].forEach((c,x)=>{if(c!='.')cx.fillRect(f.x+x*f.s,f.y%H+y*f.s,f.s,f.s)}))});
-cx.globalAlpha=1;requestAnimationFrame(loop)}requestAnimationFrame(loop);
+cx.globalAlpha=1;if(!motion.matches)queueOceanFrame()}
+addEventListener('resize',()=>{rs();queueOceanFrame()});
+motion.addEventListener('change',()=>{stopOceanFrame();queueOceanFrame()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopOceanFrame();else queueOceanFrame()});
+queueOceanFrame();
 /* Claude judge */
 let SM=null;try{window.claude&&claude.use('sample').then(s=>SM=s).catch(()=>{})}catch(e){}
 /* grading */
@@ -231,7 +239,7 @@ r(13,8,11,2,'R');r(14,10,9,6,'c');r(14,10,1,6,'s');r(16,11,2,2,'b');r(20,11,2,2,
 r(4,6,1,17,'l');for(let k=0;k<8;k++)r(5+k,8+k,1,1,'n');r(3,23,3,2,'R');r(3,23,3,1,'w');
 r(10,14,2,2,'r');r(34,14,2,2,'r');r(11,16,25,2,'r');r(11,18,25,1,'w');r(12,19,23,2,'d');r(14,21,19,1,'e');r(16,22,15,2,'E');
 return sp(g.map(x=>x.join('')),{n:'#6b4a2b',f:'#ff4f86',y:'#ffd43b',R:'#c0392b',c:'#f5ebdc',s:'#d8ccb4',b:'#4aa3ec',r:'#b5503a',w:'#fff',d:'#8a3a2c',e:'#6b2d20',E:'#51200f',l:'#e8e8e8'},320,'bob')}
-function home(){clearInterval(tm);DT=0;G={rev:0,pk:'mix'};const s=S(),dd=ls.g('tk:d:'+today(),null);
+function home(){clearInterval(tm);setOceanDepth(0);G={rev:0,pk:'mix'};const s=S(),dd=ls.g('tk:d:'+today(),null);
 let wl='';for(let i=0;i<16;i++)wl+=`<i style="left:${Math.round(R()*92)}%;top:${4+Math.round(R()*90)}%;width:${40+Math.round(R()*110)}px"></i>`;
 app.innerHTML=`<div class="hm"><div class="hsky"></div><div class="hcl" style="left:4%;top:7%">${sp(CLG,CLP,170)}</div><div class="hcl" style="right:3%;top:20%">${sp(CLG,CLP,130)}</div><div class="hboat">${boatSVG()}</div><div class="hsea">${wl}</div>
 <div class="hc"><div class="hero"><div class="logo">KRILLION</div><div class="px sb2">THE DAILY DIVE</div><p>7 prompts · 25 seconds each · rarer answers sink deeper</p><small>deepest dive: ${s.deep}m · streak: ${s.streak}</small></div>
@@ -241,7 +249,7 @@ $('#d').onclick=()=>{if(dd){G={mode:'daily',rev:0,pk:'mix',pts:dd.pts,n:dd.n||7,
 $('#x').onclick=statsPage}
 function packs(){app.innerHTML=bar('THEMED PACKS')+`<div class="pg">${Object.keys(PK).map(k=>`<button class="pb" data-k="${k}">${PK[k]}<small>${PD[k]}</small></button>`).join('')}</div>`+foot();$('#lv').onclick=home;
 app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>start('pack',unl(b.dataset.k),b.dataset.k))}
-function start(mode,list,pk,rev){G={mode,list,pk:pk||'mix',rev:!!rev,i:0,pts:0,log:[],n:list.length,st:'q'};const hz=G.pk!='mix';DT=dep();CT=G.rev?RC:TC;SP2=G.rev?RSP:SPR;
+function start(mode,list,pk,rev){G={mode,list,pk:pk||'mix',rev:!!rev,i:0,pts:0,log:[],n:list.length,st:'q'};const hz=G.pk!='mix';setOceanDepth(dep());CT=G.rev?RC:TC;SP2=G.rev?RSP:SPR;
 app.innerHTML=`<div class="gm ${hz?'h':''}" id="gm"><div class="hud"><div class="hb"><span>DEPTH</span><b id="dp">${dep().toLocaleString()}m</b></div><div class="pr"><div>${Array.from({length:G.n},(_,i)=>`<i id="pq${i}"></i>`).join('')}</div><small id="pn"></small></div><div class="hb s"><span>SCORE</span><b id="sc">${G.pts}</b></div></div>
 <button class="mn" id="lv" title="Leave"></button><button class="sd" id="sd">SND ${SND?'ON':'OFF'}</button>
 ${hz?'':`<div class="rul"><div class="ri" id="ri" style="transform:${rtx()}">${ruler()}</div><div class="you" style="top:42%">YOU<u></u></div></div>`}
@@ -264,7 +272,7 @@ done(g)}
 function done(g){G.st='r';clearInterval(tm);G.pts+=g.p;G.log.push({q:G.cur.q,a:g.a,i:g.i,t:g.t,p:g.p});const col=g.i>=0?CT[g.i]:'#6b7f9a',last=G.i+1>=G.n;
 $('#st').innerHTML=`<div class="rv"><div class="gl" style="--c:${g.i==5?'#ff4f7b':col}">${g.i>=0?spr(g.i,g.i==5?130:110):''}</div><div class="tw pop" style="color:${col}">${g.i>=0?g.t.toUpperCase():'NOTHING LANDED'}</div><div class="an">“${esc(g.a)}”</div><div class="p2" style="color:${col}">+${g.p} PTS · ${G.rev?'rise':'sink'} ${g.p*10}m</div><div class="fl">${g.u?'Couldn’t verify that answer, so nothing landed.':g.i>=0?(G.rev?FR[g.i]:FL[g.i]):'Never made it onto the reef.'}</div></div><button class="ds" id="nb">${last?'SEE RESULTS':'CONTINUE'}<i class="tri"></i></button>`;
 G.lk=Date.now()+700;G.egg=g.i==5;$('#nb').onclick=()=>{if(Date.now()<G.lk)return;G.i++;G.i>=G.n?finish():showQ()};setTimeout(()=>{const n=$('#nb');if(n&&G.st=='r')n.focus({preventScroll:true})},720);
-cnt($('#dp'),dep(),'m');$('#sc').textContent=G.pts;DT=dep();const ri=$('#ri');if(ri)ri.style.transform=rtx();const k=$('#kk');if(k)k.style.left=CV[G.pk]?segx(G.i+1):4+fr()*84+'%';
+cnt($('#dp'),dep(),'m');$('#sc').textContent=G.pts;setOceanDepth(dep());const ri=$('#ri');if(ri)ri.style.transform=rtx();const k=$('#kk');if(k)k.style.left=CV[G.pk]?segx(G.i+1):4+fr()*84+'%';
 mood(g.i);fx(g.i);beep(g.i<0?150:220+g.i*110,.15)}
 function fx(i){if(motion.matches)return;const F=$('#fx'),W=innerWidth,H=innerHeight;
 const add=(h,c,cl)=>{const d=document.createElement('div');d.style.cssText='position:absolute;'+c;d.className=cl||'';d.innerHTML=h;F.appendChild(d);setTimeout(()=>d.remove(),2700)};
@@ -280,7 +288,7 @@ else if(i==5){bst(24,krill(34,0))}}
 /* results */
 const BR=[[0,150,'Plankton',0,'Surface level. Lots of ocean left.'],[151,250,'Schooler',1,'Keeping pace with the school.'],[251,350,'Rare',3,'Rare. Past the thermocline.'],[351,449,'Deep Cut',4,'Deep cut. Properly deep.'],[450,1e9,'One in a Krillion',5,'One in a krillion. Trench dweller.']];
 const BRR=[[0,150,'Deep Cut',4,'Still down in the trench.'],[151,250,'Rare',3,'Rare answers keep you deep.'],[251,350,'Mid-Water',2,'Rising through the water.'],[351,449,'Schooler',1,'Nearly at the surface.'],[450,1e9,'Plankton Peak',0,'Peak plankton. Everybody said it.']];
-function finish(rep){clearInterval(tm);DT=0;const m=G.pts*10,k=G.n/7,s=S();if(!rep){s.d++;s.tp+=G.pts;if(!G.rev){s.deep=Math.max(s.deep,m);G.log.forEach(l=>{if(l.i>s.r)s.r=l.i})}}
+function finish(rep){clearInterval(tm);setOceanDepth(0);const m=G.pts*10,k=G.n/7,s=S();if(!rep){s.d++;s.tp+=G.pts;if(!G.rev){s.deep=Math.max(s.deep,m);G.log.forEach(l=>{if(l.i>s.r)s.r=l.i})}}
 if(!rep&&G.mode=='daily'){ls.s('tk:d:'+today(),{pts:G.pts,log:G.log,list:G.list,n:G.n});const y=new Date(Date.now()-864e5).toLocaleDateString('en-CA');s.streak=s.last==y?s.streak+1:1;s.last=today();s.b=Math.max(s.b,s.streak)}
 if(!rep&&!G.rev){s.c=(s.c||[0,0,0,0,0,0]).slice();G.log.forEach(l=>{if(l.i>=0)s.c[l.i]++})}if(!rep)ls.s('tk:s',s);const bf=G.log.filter(l=>l.i>=0).sort((a,b)=>b.i-a.i||b.p-a.p)[0];const BX=G.rev?BRR:BR,sc=G.pts/k,me=BX.filter(b=>sc>=b[0]).length-1,pc=Math.round(100*(.5+.5*erf((G.pts-G.n*(G.rev?50:41))/(G.n*16.5)/Math.SQRT2)));
 let pth='';for(let x=0;x<=700;x+=20)pth+=(x?'L':'M')+(x*1.2+10)+' '+(150-Math.exp(-((x-(G.rev?350:287))**2)/26450)*130)+' ';const yx=Math.min(700,sc)*1.2+10;
